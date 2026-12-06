@@ -40,7 +40,7 @@ object Notifications {
     fun build(context: Context, latest: String, sending: Boolean = false, error: Boolean = false) =
         NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle(if (sending) "Notify AI · Thinking…" else "Notify AI")
+            .setContentTitle(if (sending) "Notes AI · Thinking…" else "Notes AI")
             .setContentText(latest.ifBlank { "Reply to start your conversation" })
             .setStyle(NotificationCompat.BigTextStyle().bigText(latest.ifBlank { "Reply to start your conversation" }))
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
