@@ -51,7 +51,7 @@ class MainActivity : Activity() {
     private fun buildScreen() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(24, 24, 24, 24) }
         val scroll = ScrollView(this).apply { addView(root) }
-        val title = TextView(this).apply { text = "Notify AI"; textSize = 28f; setPadding(0, 0, 0, 6) }
+        val title = TextView(this).apply { text = "Notes AI"; textSize = 28f; setPadding(0, 0, 0, 6) }
         root.addView(title)
         root.addView(label("Set up once. Continue the same conversation from the notification Reply action."))
         status = label("Notifications are used for the persistent conversation.")
