@@ -50,7 +50,7 @@ class ConversationService : Service() {
                     }
                     val settings = dao.settings() ?: com.example.notifyai.data.AppSettings().also { dao.saveSettings(it) }
                     val key = SecretStore(this@ConversationService).getApiKey()
-                        ?: throw IllegalStateException("Add your API key in Notify AI settings, then try again.")
+                        ?: throw IllegalStateException("Add your API key in Notes AI settings, then try again.")
                     val history = dao.allMessages()
                     val response = withContext(Dispatchers.IO) {
                         ProviderRegistry.forId(settings.provider).complete(settings, key, history)
