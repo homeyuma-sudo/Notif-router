@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.notifyai"
+    namespace = "com.example.notes"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.notifyai"
+        applicationId = "com.example.notes"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
