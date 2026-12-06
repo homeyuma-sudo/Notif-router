@@ -24,6 +24,8 @@ import kotlinx.coroutines.withContext
 class ConversationService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val requestMutex = Mutex()
+    // onStartCommand is called on the main thread, so this counter is too.
+    private var pendingRequests = 0
     private val dao by lazy { AppDatabase.get(this).conversationDao() }
 
     override fun onCreate() {
@@ -37,6 +39,7 @@ class ConversationService : Service() {
         val startNotice = Notifications.build(this, Notifications.latestResponse(this), sending = true)
         if (Build.VERSION.SDK_INT >= 29) ServiceCompat.startForeground(this, Notifications.NOTIFICATION_ID, startNotice, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         else startForeground(Notifications.NOTIFICATION_ID, startNotice)
+        pendingRequests += 1
 
         scope.launch {
             requestMutex.withLock {
@@ -60,7 +63,14 @@ class ConversationService : Service() {
                     val errorText = "${latest.takeIf { it.isNotBlank() }?.plus("\n\n") ?: ""}Couldn't get a response: ${e.message ?: "Network error"}"
                     updateNotice(errorText, true)
                 } finally {
-                    stopSelfResult(startId)
+                    withContext(Dispatchers.Main) {
+                        pendingRequests -= 1
+                        if (pendingRequests == 0) {
+                            // Keep the user-visible reply notification after the FGS ends.
+                            stopForeground(Service.STOP_FOREGROUND_DETACH)
+                            stopSelf()
+                        }
+                    }
                 }
             }
         }
