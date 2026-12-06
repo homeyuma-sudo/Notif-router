@@ -184,7 +184,7 @@ class MainActivity : Activity() {
         else -> "openai/gpt-4o-mini"
     }
     private fun label(text: String) = TextView(this).apply { this.text = text; textSize = 15f; setPadding(0, 14, 0, 4) }
-    private fun field(hintText: String) = EditText(this).apply { hint = hintText; singleLine = false }
+    private fun field(hintText: String) = EditText(this).apply { hint = hintText; setSingleLine(false) }
     private fun match() = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     private fun button(text: String, action: () -> Unit) = Button(this).apply { this.text = text; setOnClickListener { action() } }
 }
