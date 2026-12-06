@@ -26,13 +26,13 @@ object Notifications {
     }
 
     fun latestResponse(context: Context): String = context.getSharedPreferences("notification", Context.MODE_PRIVATE)
-        .getString("latest_response", null) ?: "Reply to start your conversation"
+        .getString("latest_response", null) ?: "Start"
 
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= 26) {
             val manager = context.getSystemService(NotificationManager::class.java)
-            manager.createNotificationChannel(NotificationChannel(CHANNEL_ID, "AI conversation", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = "Latest AI response and inline reply"
+            manager.createNotificationChannel(NotificationChannel(CHANNEL_ID, "conversation", NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = "Latest notes"
             })
         }
     }
@@ -40,7 +40,7 @@ object Notifications {
     fun build(context: Context, latest: String, sending: Boolean = false, error: Boolean = false) =
         NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle(if (sending) "Notes AI · Thinking…" else "Notes AI")
+            .setContentTitle(if (sending) "Notes · Thinking…" else "Notes")
             .setContentText(latest.ifBlank { "Reply to start your conversation" })
             .setStyle(NotificationCompat.BigTextStyle().bigText(latest.ifBlank { "Reply to start your conversation" }))
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
