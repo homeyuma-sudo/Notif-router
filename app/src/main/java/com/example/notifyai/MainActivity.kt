@@ -168,7 +168,7 @@ class MainActivity : Activity() {
     private fun refreshStatus() {
         val notice = if (NotificationManagerCompat.from(this).areNotificationsEnabled()) "Notifications enabled" else "Notifications are disabled — inline reply cannot work until enabled."
         val key = SecretStore(this).getApiKey()
-        status.text = "$notice\nAPI key ${if (key == null) "not set" else "saved securely"}. For HyperOS, set Notify AI battery use to No restrictions and allow autostart if available."
+        status.text = "$notice\nAPI key ${if (key == null) "not set" else "saved securely"}. For HyperOS, set Notes AI battery use to No restrictions and allow autostart if available."
     }
 
     private fun defaultEndpoint(id: String) = when (id) {
