@@ -55,6 +55,9 @@ The app sends the full conversation with every request. This can increase provid
 - **Force-stop:** Android prevents a force-stopped app from receiving notification actions, broadcasts, and background work until the user manually opens it again. No app can override this platform rule. A normal swipe-away/recents clear is different from force-stop, though some vendor power managers may still stop background work.
 - The service only runs while a reply is being processed. Android 15 applies a six-hour daily budget to `dataSync` foreground services; this app uses each run only for a bounded API request and stops immediately afterward.
 - Notification permission must remain enabled. If disabled, inline replies cannot be used.
+- Battery optimization exemptions are optional and user-controlled. HyperOS may additionally require enabling autostart or locking the app in Recents; exact menus vary by device update.
+- Network errors, non-success HTTP responses, malformed/empty responses, and missing keys are shown in the notification. Use **Retry** after fixing the cause. An unsuccessful user message stays in the conversation so retry can reuse it.
+- API keys are encrypted at rest, but rooted devices or a compromised OS are outside the protection boundary. Uninstalling the app removes local messages and keys.
 
 ## Project details
 
