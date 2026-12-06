@@ -1,6 +1,6 @@
-# Notify AI for Android
+# Notes AI for Android
 
-Notify AI keeps one Room-backed conversation and exposes it through a persistent Android notification. After one-time setup, respond with the notification's inline **Reply** action; the app UI does not open for normal messages.
+Notes AI keeps one Room-backed conversation and exposes it through a persistent Android notification. After one-time setup, respond with the notification's inline **Reply** action; the app UI does not open for normal messages.
 
 ## Features
 
@@ -15,7 +15,7 @@ Notify AI keeps one Room-backed conversation and exposes it through a persistent
 ## Build an APK in Android Studio
 
 1. Install Android Studio and its bundled JDK 17.
-2. Open this folder (`NotifyAI`) as an existing project. Allow Gradle sync and install Android SDK Platform 35 when prompted.
+2. Open this project folder as an existing project. Allow Gradle sync and install Android SDK Platform 35 when prompted.
 3. Select **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
 4. The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`.
 5. Install it on the phone with Android Studio's Run action or `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
@@ -34,9 +34,9 @@ The repository includes a manual GitHub Actions workflow at `.github/workflows/b
 
 ## First setup
 
-1. Open Notify AI once, choose a provider, enter its model, endpoint (if needed), and API key, then save.
+1. Open Notes AI once, choose a provider, enter its model, endpoint (if needed), and API key, then save.
 2. Allow notifications. The ongoing conversation notification appears after saving.
-3. On Redmi/HyperOS, open the battery settings shortcut and choose **No restrictions** for Notify AI. If the device offers **Autostart**, allow it as well. Labels vary by HyperOS version.
+3. On Redmi/HyperOS, open the battery settings shortcut and choose **No restrictions** for Notes AI. If the device offers **Autostart**, allow it as well. Labels vary by HyperOS version.
 4. Continue the conversation by typing in **Reply** on the notification. This launches a foreground service and returns the answer to the same notification.
 
 ### Defaults
@@ -55,9 +55,6 @@ The app sends the full conversation with every request. This can increase provid
 - **Force-stop:** Android prevents a force-stopped app from receiving notification actions, broadcasts, and background work until the user manually opens it again. No app can override this platform rule. A normal swipe-away/recents clear is different from force-stop, though some vendor power managers may still stop background work.
 - The service only runs while a reply is being processed. Android 15 applies a six-hour daily budget to `dataSync` foreground services; this app uses each run only for a bounded API request and stops immediately afterward.
 - Notification permission must remain enabled. If disabled, inline replies cannot be used.
-- Battery optimization exemptions are optional and user-controlled. HyperOS may additionally require enabling autostart or locking the app in Recents; exact menus vary by device update.
-- Network errors, non-success HTTP responses, malformed/empty responses, and missing keys are shown in the notification. Use **Retry** after fixing the cause. An unsuccessful user message stays in the conversation so retry can reuse it.
-- API keys are encrypted at rest, but rooted devices or a compromised OS are outside the protection boundary. Uninstalling the app removes local messages and keys.
 
 ## Project details
 
