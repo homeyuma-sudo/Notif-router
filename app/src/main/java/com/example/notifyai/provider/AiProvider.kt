@@ -28,7 +28,7 @@ class OpenAiCompatibleProvider : AiProvider {
             setRequestProperty("Authorization", "Bearer $apiKey")
             setRequestProperty("Content-Type", "application/json")
             if (settings.provider == "openrouter") {
-                setRequestProperty("X-Title", "Notify AI")
+                setRequestProperty("X-Title", "Notes AI")
             }
         }
         try {
