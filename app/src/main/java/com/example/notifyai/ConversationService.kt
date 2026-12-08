@@ -35,7 +35,7 @@ class ConversationService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val action = intent?.action
-        if (action != ACTION_REPLY && action != ACTION_RETRY) return START_NOT_STICKY
+        if (action != ACTION_REPLY && action != ACTION_RETRY && action != ACTION_SEND_LONG_REPLY) return START_NOT_STICKY
         val startNotice = Notifications.build(this, Notifications.latestResponse(this), sending = true)
         if (Build.VERSION.SDK_INT >= 29) ServiceCompat.startForeground(this, Notifications.NOTIFICATION_ID, startNotice, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         else startForeground(Notifications.NOTIFICATION_ID, startNotice)
@@ -47,6 +47,12 @@ class ConversationService : Service() {
                     if (action == ACTION_REPLY) {
                         val text = intent?.getStringExtra(EXTRA_TEXT)?.trim().orEmpty()
                         if (text.isNotEmpty()) dao.addMessage(Message(role = "user", content = text))
+                    }
+                    else if (action == ACTION_SEND_LONG_REPLY) {
+                        val draft = Notifications.longReplyDraft(this@ConversationService)
+                        if (draft.isBlank()) throw IllegalStateException("Add a reply part first.")
+                        dao.addMessage(Message(role = "user", content = draft))
+                        Notifications.clearLongReplyDraft(this@ConversationService)
                     }
                     val settings = dao.settings() ?: com.example.notifyai.data.AppSettings().also { dao.saveSettings(it) }
                     val key = SecretStore(this@ConversationService).getApiKey()
@@ -87,6 +93,7 @@ class ConversationService : Service() {
     companion object {
         const val ACTION_REPLY = "com.example.notifyai.REPLY"
         const val ACTION_RETRY = "com.example.notifyai.RETRY"
+        const val ACTION_SEND_LONG_REPLY = "com.example.notifyai.SEND_LONG_REPLY"
         const val EXTRA_TEXT = "text"
         private const val MAX_CONTEXT_MESSAGES = 20
     }
