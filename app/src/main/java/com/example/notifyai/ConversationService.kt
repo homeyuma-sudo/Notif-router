@@ -51,7 +51,7 @@ class ConversationService : Service() {
                     val settings = dao.settings() ?: com.example.notifyai.data.AppSettings().also { dao.saveSettings(it) }
                     val key = SecretStore(this@ConversationService).getApiKey()
                         ?: throw IllegalStateException("Add your API key in Notes AI settings, then try again.")
-                    val history = dao.allMessages()
+                    val history = dao.allMessages().takeLast(MAX_CONTEXT_MESSAGES)
                     val response = withContext(Dispatchers.IO) {
                         ProviderRegistry.forId(settings.provider).complete(settings, key, history)
                     }
@@ -88,5 +88,6 @@ class ConversationService : Service() {
         const val ACTION_REPLY = "com.example.notifyai.REPLY"
         const val ACTION_RETRY = "com.example.notifyai.RETRY"
         const val EXTRA_TEXT = "text"
+        private const val MAX_CONTEXT_MESSAGES = 20
     }
 }
