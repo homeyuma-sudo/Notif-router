@@ -34,8 +34,7 @@ object Notifications {
     @Synchronized
     fun appendLongReplyPart(context: Context, part: String) {
         val previous = longReplyDraft(context)
-        val next = if (previous.isBlank()) part.trim() else previous + "
-" + part.trim()
+        val next = if (previous.isBlank()) part.trim() else previous + System.lineSeparator() + part.trim()
         context.getSharedPreferences("notification", Context.MODE_PRIVATE).edit()
             .putString(LONG_REPLY_DRAFT_KEY, next).apply()
     }
