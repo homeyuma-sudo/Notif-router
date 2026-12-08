@@ -11,6 +11,7 @@ import androidx.core.app.RemoteInput
 import com.example.notifyai.R
 import com.example.notifyai.ReplyReceiver
 import com.example.notifyai.RetryReceiver
+import com.example.notifyai.LongReplyActivity
 
 object Notifications {
     const val CHANNEL_ID = "conversation"
@@ -48,6 +49,7 @@ object Notifications {
             .setOnlyAlertOnce(true)
             .setOngoing(true)
             .addAction(replyAction(context))
+            .addAction(longReplyAction(context))
             .apply {
                 if (error) {
                     val retry = PendingIntent.getBroadcast(context, 2, Intent(context, RetryReceiver::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -62,5 +64,16 @@ object Notifications {
         val pending = PendingIntent.getBroadcast(context, 1, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
         return NotificationCompat.Action.Builder(android.R.drawable.ic_menu_send, "Reply", pending)
             .addRemoteInput(input).setAllowGeneratedReplies(true).setShowsUserInterface(false).build()
+    }
+
+    private fun longReplyAction(context: Context): NotificationCompat.Action {
+        val intent = Intent(context, LongReplyActivity::class.java)
+        val pending = PendingIntent.getActivity(
+            context,
+            3,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return NotificationCompat.Action.Builder(android.R.drawable.ic_menu_edit, "Long reply", pending).build()
     }
 }
